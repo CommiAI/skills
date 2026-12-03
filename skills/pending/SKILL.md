@@ -12,7 +12,3 @@ Read each linked stack fresh from upstream and follow it.
 - https://github.com/mattpocock/skills
 - https://github.com/cursor/plugins/tree/main/pstack
 
-## Combine
-
-- Do the RPI workflow (slopfiles) while using `reframe` (pstack).
-- Use `grill-me` (mattpocock) while doing the RPI workflow.
