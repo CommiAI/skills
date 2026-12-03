@@ -1,8 +1,0 @@
-{
-  "name": "my-skills",
-  "skills": [
-    "./skills/frontend-skill",
-    "./skills/opinionated-code-structure",
-    "./skills/writing-for-agents"
-  ]
-}
