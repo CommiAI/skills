@@ -1,5 +1,5 @@
 ---
-name: pending
+name: stacks
 description: Pointers to the stacks I use.
 disable-model-invocation: true
 ---
