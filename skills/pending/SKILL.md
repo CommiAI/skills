@@ -1,40 +1,37 @@
 ---
 name: pending
-description: Run a task through my workflow stack. RPI is the backbone, with reframe before research and grill-me at each decision. Points to the upstream skills instead of copying them.
+description: Run a task through my workflow across three upstream stacks (slopfiles, mattpocock/skills, pstack), with RPI as the backbone. Points to the stacks instead of copying them.
 disable-model-invocation: true
 ---
 
-This skill holds the **workflow** only: which upstream skills to run, in what order, and where they meet. The principles live upstream, and upstream is the single source of truth. Read it fresh every run, so their updates reach you with no edit here.
+This skill holds the **workflow** only: which stacks to use and how they fit together. Each stack is a whole collection of skills, agents and principles kept by its author, and upstream is the single source of truth. Read it fresh every run, so their updates reach you with no edit here.
 
-## The stack
+## The stacks
 
-| Skill | Role in the workflow | Upstream |
-|-------|----------------------|----------|
-| `rpi` | Backbone: research, design, outline, implement | https://raw.githubusercontent.com/factory-dexhorthy/slopfiles/main/plugins/rpi/skills/rpi/SKILL.md |
-| `reframe` | Names the problem before research starts | https://raw.githubusercontent.com/cursor/plugins/main/pstack/skills/reframe/SKILL.md |
-| `grill-me` | Stress-tests each decision with the user | https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md |
+| Stack | What it is | Upstream README |
+|-------|------------|-----------------|
+| slopfiles (Dex Horthy) | The `rpi` workflow plugin (research, design, outline, implement) and its subagents, plus the `slopfiles` plugin | https://raw.githubusercontent.com/factory-dexhorthy/slopfiles/main/README.md |
+| mattpocock/skills | Engineering and productivity skills: grilling, specs, tickets, TDD, domain modeling, and more | https://raw.githubusercontent.com/mattpocock/skills/main/README.md |
+| pstack (poteto) | Skills, principles, playbooks and subagents for rigorous engineering, routed by `poteto-mode` | https://raw.githubusercontent.com/cursor/plugins/main/pstack/README.md |
 
-`grill-me` is a one-line wrapper around `grilling`, so its upstream link points at `grilling`.
+## Reaching a stack
 
-## Reaching a stack skill
+1. Read each stack's upstream README to learn what it offers today.
+2. To use a skill from a stack, invoke it by name if the harness has it installed. Some harnesses prefix the plugin name, such as `/pstack:reframe`. Otherwise fetch its `SKILL.md` from the stack's repo, follow it as if it were invoked, and fetch the files it points to when it points to them.
 
-1. If the harness has the skill installed, invoke it by name. Some harnesses prefix the plugin name, such as `/pstack:reframe`.
-2. Otherwise fetch its upstream `SKILL.md` and follow it as if it were invoked. Fetch the files it points to from the same upstream folder, when it points to them.
-
-Done when you are following the upstream text you just read, not your memory of it.
+Done when your choice of skills comes from the upstream text you just read, not your memory of it.
 
 ## Workflow
 
-1. **Reframe** when the task description is fuzzy, and the user can't yet name what they are building. Done when the user accepts the rewritten description. When the description already names its problem precisely, go straight to step 2.
-2. **Research** with `rpi`: research questions, then research, using the reframed description as the task. Done by `rpi`'s own criteria.
-3. **Grill** at every `rpi` decision point: the design discussion, the PRD or TDD, and the outline. Done when the grilling frontier is empty and the user confirms shared understanding. Then write the settled answers into that phase's `rpi` document.
-4. **Outline and implement** with `rpi`. Done by `rpi`'s own criteria.
+**RPI is the backbone.** `rpi` from slopfiles owns the phase order, the documents and where they are saved. The other two stacks plug into its phases.
 
-When the upstream skills overlap, each one owns its own part:
-- `rpi` owns the phase order, the documents and where they are saved.
-- `grilling` owns how questions are asked. It asks in numbered rounds in plain chat, which fits `rpi`'s rule against question dialogs.
-- `reframe` owns the vocabulary. Use its terms in every later `rpi` document.
+At each phase, pick the skills from any stack whose upstream description fits the work in front of you. Say in one line which skill you are using and why, so the user can redirect. Some pairings the user already relies on:
+
+- `reframe` (pstack) before research, when the user can't yet name what they are building. Its terms carry into every later `rpi` document.
+- `grill-me` (mattpocock) at each `rpi` decision point: the design discussion, the PRD or TDD, and the outline. It asks in numbered rounds in plain chat, which fits `rpi`'s rule against question dialogs. Write the settled answers into that phase's `rpi` document.
+
+The stacks have their own routers: `poteto-mode` in pstack and `ask-matt` in mattpocock. Use them to pick skills within the current `rpi` phase, and keep `rpi`'s phase order.
 
 ## Setup lives elsewhere
 
-This skill carries no setup: no models, issue trackers, harness config, or team or repo conventions. Follow whatever setup the repo (`AGENTS.md`, `CLAUDE.md`) and the user's own config already provide. When an upstream step needs setup that isn't there, tell the user in one line what is missing, and carry on with the rest.
+This skill carries no setup: no models, issue trackers, harness config, or team or repo conventions. Follow whatever setup the repo (`AGENTS.md`, `CLAUDE.md`) and the user's own config already provide. Each stack's setup skill, such as `setup-pstack` or `setup-matt-pocock-skills`, runs only when the user asks for it. When an upstream step needs setup that isn't there, tell the user in one line what is missing, and carry on with the rest.
