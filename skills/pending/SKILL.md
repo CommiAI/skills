@@ -1,6 +1,6 @@
 ---
 name: pending
-description: Pointers to the stacks I use and how I combine them.
+description: Pointers to the stacks I use.
 disable-model-invocation: true
 ---
 
