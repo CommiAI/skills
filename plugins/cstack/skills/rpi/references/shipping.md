@@ -106,12 +106,12 @@ The local risk check is optional. It only front-runs the repo's risk review for 
 
 - **A ready slot is open:** skip the local risk check. Mark the PR ready and let the repo's own risk review and review bot run on it.
 - **Every ready slot is taken and the PR waits as a draft in the queue:** run the local risk check while it waits, so it comes out of the queue with the findings already fixed. A clean risk check makes it more likely the PR merges without a human.
-- **The repo has no risk review:** skip it.
+- **The repo has no risk review:** run the local risk check with the `merge-risk` skill before marking the PR ready.
 
 To run it:
 
 1. The owning agent finishes the polish pass, with the PR still a draft.
-2. A fresh, read-only agent runs the risk assessment and code review without posting anything, then reports back.
+2. A fresh, read-only agent runs the risk assessment with the `merge-risk` skill, and a code review, without posting anything, then reports back.
 3. The owning agent fixes P0 and P1 findings. P2 and lower findings, and edge cases, go to the user before any fix, written as in Reply on P2 Threads in `review-comments.md`.
 
 When a slot opens, mark the PR ready whether or not the local risk check has finished.

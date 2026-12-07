@@ -1,7 +1,7 @@
 {
   "name": "cstack",
   "description": "Research a change, work through its design, ship it in slices, and explain it visually",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "dex"
   },
