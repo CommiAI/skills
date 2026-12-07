@@ -1,0 +1,14 @@
+{
+  "name": "commiai",
+  "owner": { "name": "CommiAI" },
+  "metadata": { "description": "Skills and plugins I use" },
+  "plugins": [
+    {
+      "name": "dstack",
+      "source": "./dstack/plugins/dstack",
+      "description": "rpi and dexmode for research, design, and implementation, plus prose, dr-showme and eval-showme",
+      "category": "productivity",
+      "tags": ["research", "design", "implementation", "visuals"]
+    }
+  ]
+}
