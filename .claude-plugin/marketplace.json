@@ -1,0 +1,14 @@
+{
+  "name": "commiai",
+  "owner": { "name": "CommiAI" },
+  "metadata": { "description": "Skills and plugins I use" },
+  "plugins": [
+    {
+      "name": "cstack",
+      "source": "./plugins/cstack",
+      "description": "rpi for research, design, and implementation, plus prose, showme and eval-showme",
+      "category": "productivity",
+      "tags": ["research", "design", "implementation", "visuals"]
+    }
+  ]
+}
