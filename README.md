@@ -10,7 +10,7 @@ npx skills add CommiAI/skills --skill <skill-name>
 
 ## cstack (Claude Code plugin)
 
-`cstack/` is my copy of [factory-dexhorthy/dstack](https://github.com/factory-dexhorthy/dstack), set up as a Claude Code plugin instead of a Droid plugin. The inner `plugins/dstack` folder keeps upstream's name so updates merge cleanly.
+`cstack/` is my copy of [factory-dexhorthy/dstack](https://github.com/factory-dexhorthy/dstack), set up as a Claude Code plugin instead of a Droid plugin.
 
 Install in Claude Code:
 
@@ -19,12 +19,15 @@ Install in Claude Code:
 /plugin install cstack@commiai
 ```
 
-### Pull upstream updates
+### Upstream updates
+
+`cstack/` is a renamed and trimmed copy, so upstream changes are not merged automatically. To see what changed upstream:
 
 ```sh
-git subtree pull --prefix=cstack https://github.com/factory-dexhorthy/dstack.git main --squash
+git fetch https://github.com/factory-dexhorthy/dstack.git main
+git diff <last-synced-commit> FETCH_HEAD -- plugins/dstack
 ```
 
-My own edits under `cstack/` are kept. Git asks me to resolve a conflict only where upstream changed the same lines.
+Then copy over the parts I want. Last synced commit: `ff6f0e1`.
 
-After changing anything under `cstack/`, bump `version` in `cstack/plugins/dstack/.claude-plugin/plugin.json`, push, then run `/plugin marketplace update commiai` in Claude Code.
+After changing anything under `cstack/`, bump `version` in `cstack/plugins/cstack/.claude-plugin/plugin.json`, push, then run `/plugin marketplace update commiai` in Claude Code.
