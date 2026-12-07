@@ -1,12 +1,6 @@
 # Skills
 
-Here are some skills I use.
-
-## Install
-
-```sh
-npx skills add CommiAI/skills --skill <skill-name>
-```
+Skills I use, packaged as Claude Code plugins.
 
 ## cstack (Claude Code plugin)
 
