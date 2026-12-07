@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "cstack",
-      "source": "./cstack/plugins/cstack",
+      "source": "./plugins/cstack",
       "description": "rpi for research, design, and implementation, plus prose, showme and eval-showme",
       "category": "productivity",
       "tags": ["research", "design", "implementation", "visuals"]
