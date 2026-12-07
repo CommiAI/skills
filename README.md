@@ -19,15 +19,12 @@ Install in Claude Code:
 /plugin install cstack@commiai
 ```
 
-### Upstream updates
-
-`cstack/` is a renamed and trimmed copy, so upstream changes are not merged automatically. To see what changed upstream:
+### Pull upstream updates
 
 ```sh
-git fetch https://github.com/factory-dexhorthy/dstack.git main
-git diff <last-synced-commit> FETCH_HEAD -- plugins/dstack
+git subtree pull --prefix=cstack https://github.com/factory-dexhorthy/dstack.git main --squash
 ```
 
-Then copy over the parts I want. Last synced commit: `ff6f0e1`.
+Upstream edits land in the renamed files under `cstack/plugins/cstack/`, and my own edits are kept. Files that are new upstream land in `cstack/plugins/dstack/`: move them into `cstack/plugins/cstack/` (or delete them), then commit.
 
 After changing anything under `cstack/`, bump `version` in `cstack/plugins/cstack/.claude-plugin/plugin.json`, push, then run `/plugin marketplace update commiai` in Claude Code.
