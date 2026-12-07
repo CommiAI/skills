@@ -1,11 +1,11 @@
 {
-  "name": "dstack",
+  "name": "cstack",
   "description": "Research a change, work through its design, ship it in slices, and explain it visually",
   "version": "0.1.0",
   "author": {
     "name": "dex"
   },
-  "repository": "https://github.com/factory-dexhorthy/dstack",
+  "repository": "https://github.com/CommiAI/skills",
   "license": "MIT",
   "skills": "./skills/",
   "agents": [
